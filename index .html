@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Moderna</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0f172a;
+        }
+
+        .calculator {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+            width: 320px;
+        }
+
+        .display {
+            width: 100%;
+            height: 80px;
+            background-color: #0f172a;
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            color: #f8fafc;
+            font-size: 2rem;
+            text-align: right;
+            padding: 0 15px;
+            pointer-events: none;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 20px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #334155;
+            color: #f8fafc;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Cores especiais para funções */
+        button.operator {
+            background-color: #f97316;
+            color: #ffffff;
+        }
+
+        button.clear {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        button.equal {
+            background-color: #10b981;
+            color: #ffffff;
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <!-- Tela de Exibição -->
+        <input type="text" id="display" class="display" readonly value="0">
+
+        <!-- Botões -->
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="appendValue('/')" class="operator">÷</button>
+            <button onclick="appendValue('*')" class="operator">×</button>
+            <button onclick="appendValue('-')" class="operator">−</button>
+
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button onclick="appendValue('+')" class="operator">+</button>
+
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button onclick="appendValue('.')">.</button>
+
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue('0')">0</button>
+
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        // Adiciona números ou operadores na tela
+        function appendValue(value) {
+            if (display.value === '0' && value !== '.') {
+                display.value = value;
+            } else {
+                display.value += value;
+            }
+        }
+
+        // Limpa a tela
+        function clearDisplay() {
+            display.value = '0';
+        }
+
+        // Calcula o resultado usando a função eval de forma segura para o contexto local
+        function calculate() {
+            try {
+                // Substitui caracteres visuais por operadores reais antes de calcular
+                let expression = display.value;
+                let result = eval(expression);
+                
+                // Trata divisões por zero ou resultados inválidos
+                if (result === Infinity || isNaN(result)) {
+                    display.value = "Erro";
+                } else {
+                    display.value = result;
+                }
+            } catch (error) {
+                display.value = "Erro";
+            }
+        }
+    </script>
+</body>
+</html>
